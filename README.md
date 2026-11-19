@@ -1,256 +1,40 @@
-# Development Environment Setup Guide
+# CodeWorld
 
-## Overview
+A Windows workspace with Python, C, and HTML/CSS examples, configured to run standalone C, C++, and JavaScript files.
 
-This workspace has been configured with a complete Python development environment including:
+## Open in VS Code
 
-- Python virtual environment (`.venv`)
-- VS Code workspace configuration
-- Development tools and dependencies
-- Linting and formatting configurations
-- Debugging capabilities for Python and C/C++
+Open `Code World.code-workspace` (or the equivalent `CODES.code-workspace`). The workspace uses the repository root as its only folder so tasks and the Python virtual environment resolve consistently without duplicate file trees.
 
-## Project Structure
+The recommended VS Code extensions provide Python support, Pylance, Black formatting, C/C++ debugging, and Live Server for HTML.
 
-```text
-CODES/
-├── .vscode/                 # VS Code settings and configurations
-│   ├── settings.json       # Workspace settings
-│   ├── launch.json         # Debug configurations
-│   ├── tasks.json          # Build and run tasks
-│   └── extensions.json     # Recommended extensions
-├── .venv/                  # Python virtual environment
-├── Python/                 # Python projects and examples
-├── C-C--/                  # C/C++ projects
-├── HTML/                   # HTML/CSS projects
-├── requirements.txt        # Python dependencies
-├── pyproject.toml         # Python project configuration
-├── .pylintrc              # Pylint configuration
-├── .editorconfig          # Editor configuration
-├── .gitignore             # Git ignore rules
-└── CODES.code-workspace   # VS Code workspace file
-```
+## Python
 
-## Quick Start
-
-### 1. Open the Workspace
+The project uses a local virtual environment. Create it and install the dependencies from PowerShell:
 
 ```powershell
-# Open the workspace in VS Code
-code CODES.code-workspace
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 2. Virtual Environment
+In VS Code, choose **Tasks: Run Task** to run the current Python file, run tests, format, or lint. Python files use Black on save. Press **F5** to debug the current Python file.
 
-The virtual environment is already created at `.venv/`. It's automatically selected as the default Python interpreter.
+## C and C++
 
-### 3. Install/Update Dependencies
+GCC and G++ must be on `PATH` (the MSYS2 UCRT64 compiler directory is `C:\msys64\ucrt64\bin`). In VS Code, choose **Tasks: Run Task** and select the C or C++ build/run task. The run tasks compile the active file first. Build outputs go under the ignored `.build/` folder, preserving existing executables and keeping source directories clean.
 
-```powershell
-.\.venv\Scripts\pip install -r requirements.txt
-```
+Choose the matching C or C++ debug configuration under **Run and Debug** and press **F5** to build and start debugging.
 
-### 4. Run Python Files
+## Node.js
 
-Use the VS Code task: **Ctrl+Shift+B** or through Tasks menu:
+Node.js must be available on `PATH`. Use **Node.js: Run Current File** to run the active JavaScript file, or press **F5** and choose **Node.js: Debug Current File**.
 
-- `Python: Run Current File` - Executes the active Python file
-- `Python: Run Tests` - Runs all unit tests
-- `Python: Format with Black` - Formats Python code
-- `Python: Lint with Pylint` - Checks code quality
+## HTML and CSS
 
-### 5. Debug Python
+Open an HTML file and select **Go Live** in the VS Code status bar to preview it in a browser. HTML and CSS do not require a separate build step.
 
-- Set breakpoints in your code (click on line number)
-- Press **F5** or use Debug menu to start debugging
-- Available debug configurations:
-  - Python: Current File
-  - Python: Module
-  - Python: Attach using Process ID
+## Notes
 
-## Installed Tools
-
-### Core Development
-
-- **black** - Code formatter
-- **pylint** - Code linter
-- **flake8** - Style checker
-- **mypy** - Type checker
-- **pytest** - Testing framework
-- **autopep8** - Alternative formatter
-
-### Utilities
-
-- **numpy** - Numerical computing
-- **pandas** - Data manipulation
-- **ipython** - Enhanced Python shell
-- **jupyter** - Notebook environment
-
-## Key Features
-
-### 1. Formatting
-
-- Automatic formatting on save (Black)
-- Line length set to 88 characters
-- Consistent indentation (4 spaces for Python)
-
-### 2. Linting
-
-- Pylint with customizable rules
-- Configured in `.pylintrc`
-- Reports code quality issues
-
-### 3. Type Checking
-
-- Mypy for static type analysis
-- Basic type checking mode enabled
-
-### 4. Testing
-
-- Pytest configuration in `pyproject.toml`
-- Unittest discovery in Python folder
-- Test patterns: `*_test.py` and `test_*.py`
-
-### 5. Code Organization
-
-- EditorConfig for consistent formatting across editors
-- Python analysis includes multiple paths for imports
-
-## VS Code Extensions
-
-### Recommended Extensions
-
-- **Python** - Core Python support
-- **Pylance** - Advanced type checking and IntelliSense
-- **Black Formatter** - Code formatting
-- **Ruff** - Fast linter
-- **C/C++ Tools** - C/C++ support
-- **Copilot** - AI code assistance
-- **GitLens** - Git information
-- **Prettier** - Code formatter
-- **Live Server** - HTML preview
-
-Install all recommended extensions:
-
-1. Click Extensions icon in sidebar
-2. Type `@recommended` in search
-3. Install all suggestions
-
-## Configuration Files
-
-### `.vscode/settings.json`
-
-- Python interpreter path
-- Formatting and linting settings
-- File exclusions for cleaner file explorer
-
-### `.vscode/launch.json`
-
-- Python debugging configurations
-- C/C++ debugging configurations
-- Module and Django/Flask support
-
-### `pyproject.toml`
-
-- Project metadata
-- Black configuration
-- Pylint settings
-- Pytest configuration
-
-### `.editorconfig`
-
-- Cross-editor formatting rules
-- Indentation and line endings
-- Charset and trailing whitespace
-
-### `.pylintrc`
-
-- Detailed linting rules
-- Message control
-- Design constraints
-
-### `.gitignore`
-
-- Virtual environment
-- Python cache files
-- IDE and OS specific files
-
-## Common Tasks
-
-### Format Your Code
-
-```powershell
-.\.venv\Scripts\black.exe Python --line-length=88
-```
-
-### Run Linter
-
-```powershell
-.\.venv\Scripts\pylint.exe Python
-```
-
-### Run Tests
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest Python -v
-```
-
-### Check Types
-
-```powershell
-.\.venv\Scripts\mypy.exe Python
-```
-
-### Create Requirements File
-
-```powershell
-.\.venv\Scripts\pip freeze > requirements.txt
-```
-
-## Troubleshooting
-
-### Virtual Environment Not Recognized
-
-1. Reload VS Code window (**Ctrl+R**)
-2. Check Python interpreter: **Ctrl+Shift+P** → "Python: Select Interpreter"
-3. Choose `./.venv/Scripts/python.exe`
-
-### Packages Not Found
-
-1. Verify venv is activated: `which python` (should show `.venv`)
-2. Reinstall requirements: `.\.venv\Scripts\pip install -r requirements.txt`
-
-### Linting Not Working
-
-1. Check `.pylintrc` configuration
-2. Ensure pylint is installed: `.\.venv\Scripts\pip install pylint`
-3. Configure in settings.json if needed
-
-### Debugging Issues
-
-1. Ensure debug configuration is selected in Debug sidebar
-2. Set breakpoints by clicking on line numbers
-3. Check that the file path is correct
-
-## Performance Tips
-
-1. **Use Virtual Environment** - Ensures isolated dependencies
-2. **Format on Save** - Keeps code clean automatically
-3. **Type Hints** - Improves IDE performance and catches bugs
-4. **Exclude Folders** - `.gitignore` helps with performance
-5. **Update Pylance** - Keeps IntelliSense responsive
-
-## Next Steps
-
-1. ✅ Virtual environment created
-2. ✅ Dependencies installed
-3. ✅ VS Code configured
-4. ✅ Ready to develop!
-
-Start coding and explore the example files in the Python folder.
-
----
-
-**Last Updated**: May 25, 2026
-**Python Version**: 3.8+
-**Status**: Ready for Development ✓
+- Python dependencies are listed in `requirements.txt`; project and test settings are in `pyproject.toml`.
+- The Python test task runs `pytest` from the repository root. Add tests matching `test_*.py` or `*_test.py` under `Python/`; there are no tests in the current checkout.
+- The C and C++ tasks require the installed MinGW-w64 toolchain. Restart VS Code after changing PATH so newly opened terminals inherit it.

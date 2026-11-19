@@ -1,0 +1,148 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Python: Run Current File",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["${file}"],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Python: Run Tests",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "pytest"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Python: Format Current File",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\black.exe",
+      "args": ["${file}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Python: Lint Current File",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\pylint.exe",
+      "args": ["${file}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Node.js: Run Current File",
+      "type": "process",
+      "command": "node",
+      "args": ["${file}"],
+      "options": {
+        "cwd": "${fileDirname}",
+        "env": {
+          "PATH": "C:\\Program Files\\nodejs;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "C/C++: Prepare Build Directory",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "if not exist \"${workspaceFolder}\\.build\\${relativeFileDirname}\" mkdir \"${workspaceFolder}\\.build\\${relativeFileDirname}\""
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "C: Build Active File",
+      "type": "process",
+      "command": "gcc",
+      "args": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-g",
+        "${file}",
+        "-o",
+        "${workspaceFolder}\\.build\\${relativeFileDirname}\\${fileBasenameNoExtension}.cw.exe"
+      ],
+      "dependsOn": "C/C++: Prepare Build Directory",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${fileDirname}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "C: Run Active File",
+      "type": "process",
+      "command": "${workspaceFolder}\\.build\\${relativeFileDirname}\\${fileBasenameNoExtension}.cw.exe",
+      "dependsOn": "C: Build Active File",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${fileDirname}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "C++: Build Active File",
+      "type": "process",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-g",
+        "${file}",
+        "-o",
+        "${workspaceFolder}\\.build\\${relativeFileDirname}\\${fileBasenameNoExtension}.cw.exe"
+      ],
+      "dependsOn": "C/C++: Prepare Build Directory",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${fileDirname}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "C++: Run Active File",
+      "type": "process",
+      "command": "${workspaceFolder}\\.build\\${relativeFileDirname}\\${fileBasenameNoExtension}.cw.exe",
+      "dependsOn": "C++: Build Active File",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${fileDirname}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}
