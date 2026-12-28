@@ -4,6 +4,8 @@
     "ms-python.vscode-pylance",
     "ms-python.black-formatter",
     "ms-vscode.cpptools",
-    "ritwickdey.LiveServer"
+    "ritwickdey.LiveServer",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-mysql"
   ]
 }

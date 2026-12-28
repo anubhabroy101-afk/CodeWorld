@@ -56,6 +56,21 @@
       "problemMatcher": []
     },
     {
+      "label": "MySQL: Connect to Local Server",
+      "type": "process",
+      "command": "mysql",
+      "args": [
+        "--host=127.0.0.1",
+        "--port=3306",
+        "--user=root",
+        "--password"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "C/C++: Prepare Build Directory",
       "type": "process",
       "command": "cmd.exe",
