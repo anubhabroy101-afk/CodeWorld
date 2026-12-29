@@ -32,5 +32,12 @@
       "connectionTimeout": 60,
       "password": "anubhab_2007"
     }
-  ]
+],
+"python-envs.pythonProjects": [
+    {
+        "path": ".",
+        "envManager": "ms-python.python:system",
+        "packageManager": "ms-python.python:pip"
+    }
+]
 }
